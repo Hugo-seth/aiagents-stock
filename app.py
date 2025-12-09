@@ -1622,6 +1622,11 @@ def display_history_records():
     """显示历史分析记录"""
     st.subheader("📚 历史分析记录")
 
+    # 如果正在查看详情，先显示详情，然后显示返回按钮
+    if 'viewing_record_id' in st.session_state and st.session_state.viewing_record_id:
+        display_record_detail(st.session_state.viewing_record_id)
+        return
+
     # 获取所有记录
     records = db.get_all_records()
 
@@ -1681,11 +1686,13 @@ def display_history_records():
             with col3:
                 if st.button("👀 查看详情", key=f"view_{record['id']}"):
                     st.session_state.viewing_record_id = record['id']
+                    st.rerun()
 
             with col4:
                 if st.button("➕ 监测", key=f"add_monitor_{record['id']}"):
                     st.session_state.add_to_monitor_id = record['id']
                     st.session_state.viewing_record_id = record['id']
+                    st.rerun()
 
             # 删除按钮（新增一行）
             col5, _, _, _ = st.columns(4)
@@ -1696,10 +1703,6 @@ def display_history_records():
                         st.rerun()
                     else:
                         st.error("❌ 删除失败")
-
-    # 查看详细记录
-    if 'viewing_record_id' in st.session_state:
-        display_record_detail(st.session_state.viewing_record_id)
 
 def display_add_to_monitor_dialog(record):
     """显示加入监测的对话框"""
@@ -1879,12 +1882,24 @@ def display_add_to_monitor_dialog(record):
 
 def display_record_detail(record_id):
     """显示单条记录的详细信息"""
-    st.markdown("---")
-    st.subheader("📋 详细分析记录")
+    try:
+        st.markdown("---")
+        st.subheader("📋 详细分析记录")
 
-    record = db.get_record_by_id(record_id)
-    if not record:
-        st.error("❌ 记录不存在")
+        record = db.get_record_by_id(record_id)
+        if not record:
+            st.error(f"❌ 记录不存在 (ID: {record_id})")
+            # 清除无效的记录ID
+            if 'viewing_record_id' in st.session_state:
+                del st.session_state.viewing_record_id
+            return
+    except Exception as e:
+        st.error(f"❌ 获取记录详情时出错: {str(e)}")
+        import traceback
+        st.code(traceback.format_exc())
+        # 清除状态以便返回列表
+        if 'viewing_record_id' in st.session_state:
+            del st.session_state.viewing_record_id
         return
 
     # 基本信息

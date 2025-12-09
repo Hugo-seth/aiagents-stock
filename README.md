@@ -429,7 +429,7 @@ DEEPSEEK_API_KEY=sk-your-actual-api-key-here
 ```bash
 # 使用国内源版Dockerfile构建
 docker build -f "Dockerfile国内源版" -t agentsstock1 .
-docker run -d -p 8503:8501 -v $(pwd)/.env:/app/.env --name agentsstock1 agentsstock1
+docker run -d -p 8000:8000 -v $(pwd)/.env:/app/.env --name agentsstock1 agentsstock1
 ```
 
 **标准构建方式**：
@@ -439,11 +439,11 @@ docker-compose up -d
 
 # 或使用标准 Dockerfile
 docker build -t agentsstock1 .
-docker run -d -p 8503:8501 -v $(pwd)/.env:/app/.env --name agentsstock1 agentsstock1
+docker run -d -p 8000:8000 -v $(pwd)/.env:/app/.env --name agentsstock1 agentsstock1
 ```
 
-#### 4. 访问系统（为避免端口冲突，已将运行端口改为8503）
-打开浏览器访问：http://localhost:8503
+#### 4. 访问系统
+打开浏览器访问：http://localhost:8000
 
 #### 5. 常用命令
 ```bash
@@ -539,7 +539,7 @@ streamlit run app.py
 ```
 
 ### 5. 访问系统
-打开浏览器访问：http://localhost:8501
+打开浏览器访问：http://localhost:8000
 
 ---
 
@@ -1330,11 +1330,11 @@ DEFAULT_INTERVAL = "1d"    # 默认数据间隔
      - 查看容器日志：`docker-compose logs -f`
      - 确认.env文件已正确配置
    - **端口被占用**：
-     - 修改docker-compose.yml中的端口映射（如改为8502:8501）
+     - 修改docker-compose.yml中的端口映射（如改为8001:8000）
    - **无法访问网页**：
      - 确认容器正在运行：`docker ps`
      - 检查防火墙设置
-     - 尝试访问：http://localhost:8501
+     - 尝试访问：http://localhost:8000
    - **数据库权限问题**（Linux/macOS）：
      - 修改数据库文件权限：`chmod 666 *.db`
    - **Node.js相关错误**：

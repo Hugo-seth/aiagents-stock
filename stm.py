@@ -9,7 +9,7 @@ import os, time, signal, subprocess, psutil
 APP_NAME  = "app.py"
 VENV_PATH = "/www/wwwroot/aiagents-stock/venv"
 APP_PATH  = "/www/wwwroot/aiagents-stock"
-PORT      = 8501
+PORT      = 8000
 STR = os.path.join(VENV_PATH, "bin", "streamlit")
 LOG = os.path.join(APP_PATH, "app.log")
 
@@ -30,7 +30,7 @@ def start():
                           "--server.headless", "true"],
                          stdout=f, stderr=f, preexec_fn=os.setsid)
     time.sleep(3)
-    print("✅ 启动成功 | http://服务器IP:8501")
+    print("✅ 启动成功 | http://服务器IP:8000")
 
 def stop():
     pid = is_run()
